@@ -1,0 +1,20 @@
+
+docker run -d \
+  -p 8029:8029 \
+  -v ~/my-conf.yml:/app/user-data/conf.yml \
+  --name my-dashboard \
+  --restart=always \
+  lissy93/dashy:latest
+
+OU
+
+version: '3.9'
+services:
+    dashy:
+        image: 'lissy93/dashy:latest'
+        restart: always
+        container_name: my-dashboard
+        volumes:
+            - '~/my-conf.yml:/app/user-data/conf.yml'
+        ports:
+            - '8029:8029'
